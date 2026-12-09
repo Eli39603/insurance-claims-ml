@@ -1,6 +1,6 @@
 # Predicting Car Insurance Claim Costs
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eli39603/insurance-claims-ml/blob/main/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eli39603/insurance-claims-ml/blob/eliran-model/notebook.ipynb)
 
 Machine Learning final project.
 
@@ -10,7 +10,7 @@ The model uses **only fields that are known before the policy is signed**. Field
 
 ## Model
 
-- **Input:** one row per driver per policy year (raw `dataset.csv` format).
+- **Input:** one row per driver per policy year (raw `dataset_class.csv` format).
 - **Target:** `annual_claim_cost` (0 if there was no claim).
 - **Preprocessing:** `prepare_data(df)` cleans the data and builds the engineered features. Imputation, scaling and encoding are inside a scikit-learn `Pipeline`, so they are fit only on the training fold in cross validation.
 - **Models:**
@@ -21,10 +21,13 @@ The model uses **only fields that are known before the policy is signed**. Field
 
 ## Results
 
+Mean ± standard deviation over the 10 cross validation folds (ILS for RMSE and MAE).
+
 | Model | RMSE | MAE | R² |
 |---|---|---|---|
-| Elastic Net | TODO | TODO | TODO |
-| Random Forest | TODO | TODO | TODO |
+| Baseline (mean) | 7,538 ± 479 | 4,196 ± 95 | 0.000 |
+| Elastic Net | 6,644 ± 396 | 3,553 ± 76 | 0.222 ± 0.019 |
+| Random Forest | 6,489 ± 396 | 3,451 ± 83 | 0.258 ± 0.015 |
 
 ## Repository files
 
@@ -42,7 +45,7 @@ The model uses **only fields that are known before the policy is signed**. Field
    ```bash
    pip install -r requirements.txt
    ```
-3. Put `dataset.csv` in the project folder.
+3. Put `dataset_class.csv` in the project folder.
 4. Open `notebook.ipynb` (in Jupyter or with the Colab badge above).
 5. Run all cells from top to bottom. The code uses `random_state=42` for reproducible results.
 
@@ -51,10 +54,11 @@ The model uses **only fields that are known before the policy is signed**. Field
 ```python
 import pandas as pd
 import joblib
+from src.prepare import prepare_data
 
 model = joblib.load("model.pkl")
-df_test = pd.read_csv("test.csv")   # same structure as dataset.csv, without the target column
-X = prepare_data(df_test)           # defined in notebook.ipynb
+df_test = pd.read_csv("test.csv")   # same structure as dataset_class.csv, without the target column
+X = prepare_data(df_test)
 y_pred = model.predict(X)
 ```
 
