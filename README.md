@@ -1,6 +1,6 @@
 # Predicting Car Insurance Claim Costs
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eli39603/insurance-claims-ml/blob/eliran-model/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eli39603/insurance-claims-ml/blob/main/notebook.ipynb)
 
 Machine Learning final project.
 
