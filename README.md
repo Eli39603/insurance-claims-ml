@@ -21,13 +21,15 @@ The model uses **only fields that are known before the policy is signed**. Field
 
 ## Results
 
-Mean ± standard deviation over the 10 cross validation folds (ILS for RMSE and MAE).
+10-fold cross validation (ILS for RMSE and MAE). Pooled RMSE is the RMSE over all 45,000 out-of-fold predictions; the other columns are mean ± standard deviation over the 10 folds.
 
-| Model | RMSE | MAE | R² |
-|---|---|---|---|
-| Baseline (mean) | 7,538 ± 479 | 4,196 ± 95 | 0.000 |
-| Elastic Net | 6,644 ± 396 | 3,553 ± 76 | 0.222 ± 0.019 |
-| Random Forest | 6,489 ± 396 | 3,451 ± 83 | 0.258 ± 0.015 |
+| Model | RMSE pooled | RMSE | MAE | R² |
+|---|---|---|---|---|
+| Baseline (mean) | 7,552 | 7,538 ± 479 | 4,196 ± 95 | 0.000 |
+| **Elastic Net** (`model.pkl`) | **6,480** | 6,471 ± 359 | 3,433 ± 76 | 0.262 ± 0.020 |
+| Random Forest | 6,487 | 6,476 ± 400 | 3,433 ± 85 | 0.262 ± 0.013 |
+
+The two models are almost tied; the Elastic Net was chosen because its RMSE (the competition metric) is lower.
 
 ## Repository files
 
@@ -45,7 +47,7 @@ Mean ± standard deviation over the 10 cross validation folds (ILS for RMSE and 
    ```bash
    pip install -r requirements.txt
    ```
-3. Put `dataset_class.csv` in the project folder.
+3. The data is in `data/dataset_class.csv` (the notebook reads it from there, or from GitHub when run in Colab).
 4. Open `notebook.ipynb` (in Jupyter or with the Colab badge above).
 5. Run all cells from top to bottom. The code uses `random_state=42` for reproducible results.
 

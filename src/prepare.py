@@ -22,7 +22,9 @@ RAW_CATEGORICAL = ['country', 'area_type', 'gender', 'marital_status', 'vehicle_
 # new features (section 4)
 MISSING_FLAGS = ['km_missing', 'prior_claims_missing']
 AGE_FEATURES = ['age_young', 'age_young_sq', 'age_old', 'age_old_sq']
-INTERACTION_FEATURES = ['value_x_us']
+INTERACTION_FEATURES = ['value_x_us', 'value_x_age_young', 'hp_x_young', 'value_x_young_x_us',
+                        'prior_x_value', 'prior_x_us', 'professional_x_value', 'delivery_x_value',
+                        'commercial_x_km_missing']
 HISTORY_FEATURES = ['new_driver']
 
 NUMERIC_FEATURES = RAW_NUMERIC + MISSING_FLAGS + AGE_FEATURES + INTERACTION_FEATURES + HISTORY_FEATURES
@@ -93,6 +95,19 @@ def prepare_data(df):
 
     # the slope of vehicle value is different in the US
     df['value_x_us'] = df['vehicle_value'] * (df['country'] == 'US').astype(int)
+
+    # who the car value matters for: young drivers, drivers with past claims, work use
+    young = (age < 25).astype(int)                       # the 18-24 age group
+    us = (df['country'] == 'US').astype(int)
+    prior = df['prior_claims_5y'].fillna(0)              # missing history is carried by prior_claims_missing
+    df['value_x_age_young'] = df['vehicle_value'] * df['age_young']
+    df['hp_x_young'] = df['engine_hp'] * young
+    df['value_x_young_x_us'] = df['vehicle_value'] * young * us
+    df['prior_x_value'] = prior * df['vehicle_value']
+    df['prior_x_us'] = prior * us
+    df['professional_x_value'] = (df['usage_type'] == 'professional').astype(int) * df['vehicle_value']
+    df['delivery_x_value'] = (df['usage_type'] == 'delivery').astype(int) * df['vehicle_value']
+    df['commercial_x_km_missing'] = df['usage_type'].isin(['delivery', 'professional']).astype(int) * df['km_missing']
 
     # new drivers (2.3-g2)
     df['new_driver'] = (df['license_years'] < NEW_DRIVER_YEARS).astype(int)
