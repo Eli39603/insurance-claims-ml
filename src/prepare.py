@@ -39,9 +39,9 @@ NEW_DRIVER_YEARS = 5                       # claim rate by license year (4-b)
 GENDER_MAP = {'f': 'F', 'female': 'F', 'm': 'M', 'male': 'M'}
 RANGE_CAPS = {'pct_intercity': (0, 100), 'pct_night_driving': (0, 100), 'safety_features_count': (0, 8),
               'winter_severity': (0, 10), 'annual_km_estimated': (0, KM_MAX_REAL),
-              'vehicle_age': (0, None), 'engine_hp': (0, None), 'vehicle_value': (0, None),
-              'region_density': (0, None), 'violations_3y': (0, None), 'prior_claims_5y': (0, None),
-              'no_claims_years': (0, None)}
+              'vehicle_age': (0, 25), 'engine_hp': (0, 650), 'vehicle_value': (0, 700_000),
+              'region_density': (0, 20_000), 'violations_3y': (0, 6), 'prior_claims_5y': (0, 6),
+              'no_claims_years': (0, 30)}   # no dictionary maximum: the highest value in our data, so a typo cannot blow up a prediction
 AGE_BINS = [0, 25, 30, 40, 50, 60, 70, 80, 200]   # split C from 2.4-a
 AGE_LABELS = ['18-24', '25-29', '30-39', '40-49', '50-59', '60-69', '70-79', '80+']
 
