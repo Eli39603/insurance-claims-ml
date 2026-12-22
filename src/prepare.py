@@ -22,7 +22,9 @@ RAW_CATEGORICAL = ['country', 'area_type', 'gender', 'marital_status', 'vehicle_
 # new features (section 4)
 MISSING_FLAGS = ['km_missing', 'prior_claims_missing']
 AGE_FEATURES = ['age_young', 'age_young_sq', 'age_old', 'age_old_sq']
-INTERACTION_FEATURES = ['value_x_us']
+INTERACTION_FEATURES = ['value_x_us', 'value_x_age_young', 'hp_x_young', 'value_x_young_x_us',
+                        'prior_x_value', 'prior_x_us', 'professional_x_value', 'delivery_x_value',
+                        'commercial_x_km_missing']
 HISTORY_FEATURES = ['new_driver']
 
 NUMERIC_FEATURES = RAW_NUMERIC + MISSING_FLAGS + AGE_FEATURES + INTERACTION_FEATURES + HISTORY_FEATURES
@@ -32,8 +34,8 @@ LICENSE_AGE = 16          # youngest licensing age among the countries (2.3-b3)
 KM_PLACEHOLDER = 999999   # not a real value (2.3-b2)
 KM_MAX_REAL = 120_000     # highest real value in the data (2.3-b2)
 AGE_YOUNG_KNOT, AGE_OLD_KNOT = 30, 75     # the U is flat between 30 and 75 (2.3-h3, 3.4)
-AGE_MIN, AGE_MAX = 18, 90                  # age range in the data dictionary
-NEW_DRIVER_YEARS = 5                       # 2.3-g2
+AGE_MIN, AGE_MAX = 18, 90                  # age range in our data (2.3-b1)
+NEW_DRIVER_YEARS = 5                       # claim rate by license year (4-b)
 GENDER_MAP = {'f': 'F', 'female': 'F', 'm': 'M', 'male': 'M'}
 RANGE_CAPS = {'pct_intercity': (0, 100), 'pct_night_driving': (0, 100), 'safety_features_count': (0, 8),
               'winter_severity': (0, 10), 'annual_km_estimated': (0, KM_MAX_REAL),
@@ -71,10 +73,10 @@ def prepare_data(df):
     df.loc[~df['has_telematics'].isin([0, 1]), 'has_telematics'] = np.nan                 # 2.3-b1
     for col, (lo, hi) in RANGE_CAPS.items():                                               # 2.3-b4
         df[col] = df[col].clip(lower=lo, upper=hi)
+    df['driver_age'] = df['driver_age'].clip(lower=AGE_MIN, upper=AGE_MAX)                # data has only ages 18-90: no extrapolation; before the license rule
     max_license = (df['driver_age'] - LICENSE_AGE).clip(lower=0)                          # 2.3-b3
     df['license_years'] = df['license_years'].clip(lower=0, upper=max_license)
     df['no_claims_years'] = df['no_claims_years'].clip(upper=df['license_years'])         # 2.3-b4
-    df['driver_age'] = df['driver_age'].clip(lower=AGE_MIN, upper=AGE_MAX)                # data has only ages 18-90: no extrapolation
 
     # 5. missingness flags, made before any filling (2.3-g)
     df['km_missing'] = df['annual_km_estimated'].isna().astype(int)
@@ -94,7 +96,20 @@ def prepare_data(df):
     # the slope of vehicle value is different in the US
     df['value_x_us'] = df['vehicle_value'] * (df['country'] == 'US').astype(int)
 
-    # new drivers (2.3-g2)
+    # who the car value matters for: young drivers, drivers with past claims, work use
+    young = (age < 25).astype(int)                       # the 18-24 age group
+    us = (df['country'] == 'US').astype(int)
+    prior = df['prior_claims_5y'].fillna(0)              # missing history is carried by prior_claims_missing
+    df['value_x_age_young'] = df['vehicle_value'] * df['age_young']
+    df['hp_x_young'] = df['engine_hp'] * young
+    df['value_x_young_x_us'] = df['vehicle_value'] * young * us
+    df['prior_x_value'] = prior * df['vehicle_value']
+    df['prior_x_us'] = prior * us
+    df['professional_x_value'] = (df['usage_type'] == 'professional').astype(int) * df['vehicle_value']
+    df['delivery_x_value'] = (df['usage_type'] == 'delivery').astype(int) * df['vehicle_value']
+    df['commercial_x_km_missing'] = df['usage_type'].isin(['delivery', 'professional']).astype(int) * df['km_missing']
+
+    # new drivers (4-b)
     df['new_driver'] = (df['license_years'] < NEW_DRIVER_YEARS).astype(int)
 
     # 7. features only, always in the same order
