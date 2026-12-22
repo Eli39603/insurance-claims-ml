@@ -17,7 +17,7 @@ The model uses **only fields that are known before the policy is signed**. Field
   - Elastic Net (linear), with `alpha` and `l1_ratio` tuned in cross validation. This model is saved as `model.pkl`.
   - Random Forest.
 - **Evaluation:** 10-fold cross validation. Metrics: RMSE, MAE, R² (mean and standard deviation over the folds).
-- **Analysis:** data exploration, age strategy, complexity curve, error analysis and fairness analysis. See `notebook.ipynb` and `report.pdf`.
+- **Analysis:** data exploration, age strategy, complexity curve, error analysis and fairness analysis. See `notebook.ipynb`, and the project report (`report.pdf`, submitted separately).
 
 ## Results
 
@@ -37,7 +37,7 @@ The two models are almost tied; the Elastic Net was chosen because its RMSE (the
 |---|---|
 | `notebook.ipynb` | Full code: `prepare_data`, training, evaluation, error analysis and fairness analysis |
 | `model.pkl` | Trained Elastic Net model (opens with `pickle.load` or `joblib.load`) |
-| `report.pdf` | Project report |
+| `report.pdf` | Project report (submitted separately, not in this repository) |
 | `src/prepare.py` | The same `prepare_data` as in the notebook, ready to import |
 | `requirements.txt` | Python libraries and versions |
 
