@@ -27,7 +27,7 @@ The model uses **only fields that are known before the policy is signed**. Field
 |---|---|---|---|---|
 | Baseline (mean) | 7,552 | 7,538 ± 479 | 4,196 ± 95 | 0.000 |
 | **Elastic Net** (`model.pkl`) | **6,480** | 6,471 ± 359 | 3,433 ± 76 | 0.262 ± 0.020 |
-| Random Forest | 6,487 | 6,476 ± 400 | 3,433 ± 85 | 0.262 ± 0.013 |
+| Random Forest | 6,489 | 6,478 ± 402 | 3,433 ± 86 | 0.261 ± 0.014 |
 
 The two models are almost tied; the Elastic Net was chosen because its RMSE (the competition metric) is lower.
 
@@ -36,13 +36,14 @@ The two models are almost tied; the Elastic Net was chosen because its RMSE (the
 | File | Content |
 |---|---|
 | `notebook.ipynb` | Full code: `prepare_data`, training, evaluation, error analysis and fairness analysis |
-| `model.pkl` | Trained Elastic Net model (joblib) |
+| `model.pkl` | Trained Elastic Net model (opens with `pickle.load` or `joblib.load`) |
 | `report.pdf` | Project report |
+| `src/prepare.py` | The same `prepare_data` as in the notebook, ready to import |
 | `requirements.txt` | Python libraries and versions |
 
 ## How to run
 
-1. Install Python 3.10 or later.
+1. Install Python 3.11 or later (the pinned library versions need it; tested with 3.11.4).
 2. Install the requirements:
    ```bash
    pip install -r requirements.txt
