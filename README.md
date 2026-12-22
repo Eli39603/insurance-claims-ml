@@ -1,5 +1,7 @@
 # Predicting Car Insurance Claim Costs
 
+[גרסה בעברית](README_he.md)
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eli39603/insurance-claims-ml/blob/main/notebook.ipynb)
 
 Machine Learning final project.
@@ -36,6 +38,8 @@ The two models are almost tied; the Elastic Net was chosen because its RMSE (the
 | File | Content |
 |---|---|
 | `notebook.ipynb` | Full code: `prepare_data`, training, evaluation, error analysis and fairness analysis |
+| `notebook_he.ipynb` | The same notebook with explanations in Hebrew |
+| `README_he.md` | This README in Hebrew |
 | `model.pkl` | Trained Elastic Net model (opens with `pickle.load` or `joblib.load`) |
 | `report.pdf` | Project report (submitted separately, not in this repository) |
 | `src/prepare.py` | The same `prepare_data` as in the notebook, ready to import |
